@@ -247,7 +247,7 @@ async function startServer() {
       'Answer directly and plainly in 1-3 short sentences with zero filler, zero emojis, and no markdown formatting. ' +
       'If the user asks to open an app or change a system setting, append ONE command tag at the very end from this exact list: ' +
       '[CMD:open:term], [CMD:open:files], [CMD:open:uxic], [CMD:open:vscode], [CMD:open:firefox], [CMD:open:minecraft], [CMD:open:rustudio], [CMD:open:roblox], [CMD:open:settings], [CMD:open:cava], [CMD:open:life], [CMD:open:pipes], [CMD:open:matrix], ' +
-      '[CMD:flare:fullscreen], [CMD:mutilarp], [CMD:endmuti], [CMD:lock], [CMD:theme:dark], [CMD:theme:light], [CMD:trans:on], [CMD:trans:off]. ' +
+      '[CMD:mutilarp], [CMD:endmuti], [CMD:lock], [CMD:theme:dark], [CMD:theme:light], [CMD:trans:on], [CMD:trans:off]. ' +
       'Only emit a [CMD:...] tag when clearly requested. ' +
       `Local time: ${localTime}.` +
       (openApps ? ` Open windows: ${openApps}.` : '');
@@ -853,8 +853,9 @@ async function startServer() {
 
   async function fetchPublicPage(
     startUrl: string,
-    maxRedirects = 4
-  ): Promise<{ finalUrl: string; statusCode: number; contentType: string; body: Buffer }> {
+    maxRedirects = 4,
+    maxBytes = 2500000
+  ): Promise<{ finalUrl: string; statusCode: number; contentType: number extends never ? never : string; body: Buffer }> {
     let currentUrl = startUrl;
     for (let hop = 0; hop <= maxRedirects; hop++) {
       let parsed: URL;
@@ -910,7 +911,7 @@ async function startServer() {
           (incoming) => {
             const chunks: Buffer[] = [];
             let total = 0;
-            const MAX = 2500000;
+            const MAX = maxBytes;
             incoming.on('data', (chunk: Buffer) => {
               total += chunk.length;
               if (total <= MAX) chunks.push(chunk);
@@ -1048,6 +1049,131 @@ async function startServer() {
       return;
     }
     next();
+  });
+
+  app.use('/scramjet', async (req, res) => {
+    const rawTail = req.originalUrl.startsWith('/scramjet/')
+      ? req.originalUrl.slice('/scramjet/'.length)
+      : '';
+    if (!rawTail) {
+      res.status(400).send('Missing proxied URL.');
+      return;
+    }
+
+    let targetUrl = '';
+    try {
+      const hashIdx = rawTail.indexOf('#');
+      const noHash = hashIdx >= 0 ? rawTail.slice(0, hashIdx) : rawTail;
+      const qIdx = noHash.indexOf('?');
+      const mainPart = qIdx >= 0 ? noHash.slice(0, qIdx) : noHash;
+      const extraSearch = qIdx >= 0 ? noHash.slice(qIdx) : '';
+      let decoded = decodeURIComponent(mainPart);
+
+      if (!/^https?:\/\//i.test(decoded)) {
+        const ref = typeof req.headers.referer === 'string' ? req.headers.referer : '';
+        const refIdx = ref.indexOf('/scramjet/');
+        if (refIdx >= 0) {
+          const refRaw = ref.slice(refIdx + '/scramjet/'.length).split('?')[0].split('#')[0];
+          const refBase = decodeURIComponent(refRaw);
+          if (/^https?:\/\//i.test(refBase)) {
+            decoded = new URL(decoded, refBase).href;
+          }
+        }
+      }
+
+      if (extraSearch && /^https?:\/\//i.test(decoded)) {
+        const extra = new URLSearchParams(extraSearch.slice(1));
+        extra.delete('type');
+        extra.delete('dest');
+        extra.delete('topFrame');
+        extra.delete('parentFrame');
+        const u = new URL(decoded);
+        extra.forEach((v, k) => u.searchParams.set(k, v));
+        decoded = u.href;
+      }
+      targetUrl = decoded;
+    } catch {
+      res.status(400).send('Invalid proxied URL.');
+      return;
+    }
+
+    if (!/^https?:\/\//i.test(targetUrl)) {
+      res.status(400).send('Only public http:// and https:// URLs are supported.');
+      return;
+    }
+
+    try {
+      const page = await fetchPublicPage(targetUrl, 5, 15 * 1024 * 1024);
+      const lowerCt = page.contentType.toLowerCase();
+
+      if (lowerCt.includes('text/html') || lowerCt.includes('application/xhtml+xml')) {
+        let html = page.body.toString('utf8');
+        html = html.replace(/<meta[^>]+http-equiv=["']?content-security-policy["']?[^>]*>/gi, '');
+        html = html.replace(/<base[^>]*>/gi, '');
+        const safeBase = escHtmlAttr(page.finalUrl);
+        const safeJsUrl = JSON.stringify(page.finalUrl).replace(/</g, '\\u003c');
+        const navHook =
+          `<base href="${safeBase}" target="_self">` +
+          `<script>(function(){` +
+          `document.addEventListener('click',function(e){` +
+          `var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;` +
+          `if(!a)return;` +
+          `var raw=a.getAttribute('href')||'';` +
+          `if(!raw||raw.charAt(0)==='#')return;` +
+          `try{var u=new URL(raw,${safeJsUrl});` +
+          `if(u.protocol==='http:'||u.protocol==='https:'){` +
+          `e.preventDefault();` +
+          `location.href='/scramjet/'+encodeURIComponent(u.href);` +
+          `}}catch(err){}` +
+          `},true);` +
+          `document.addEventListener('submit',function(e){` +
+          `var f=e.target;` +
+          `if(!f||!f.tagName)return;` +
+          `var m=(f.getAttribute('method')||'get').toLowerCase();` +
+          `if(m!=='get')return;` +
+          `try{` +
+          `var act=f.getAttribute('action')||${safeJsUrl};` +
+          `var u=new URL(act,${safeJsUrl});` +
+          `var fd=new FormData(f);` +
+          `fd.forEach(function(v,k){if(typeof v==='string')u.searchParams.set(k,v);});` +
+          `if(u.protocol==='http:'||u.protocol==='https:'){` +
+          `e.preventDefault();` +
+          `location.href='/scramjet/'+encodeURIComponent(u.href);` +
+          `}}catch(err){}` +
+          `},true);` +
+          `try{window.parent.postMessage({type:'ff-loaded',url:${safeJsUrl},title:document.title||''},'*');}catch(e){}` +
+          `window.addEventListener('DOMContentLoaded',function(){` +
+          `try{window.parent.postMessage({type:'ff-loaded',url:${safeJsUrl},title:document.title||''},'*');}catch(e){}` +
+          `});` +
+          `})();</script>`;
+
+        if (/<head[^>]*>/i.test(html)) {
+          html = html.replace(/<head[^>]*>/i, (m) => `${m}${navHook}`);
+        } else {
+          html = `${navHook}${html}`;
+        }
+
+        res.status(page.statusCode >= 400 ? page.statusCode : 200);
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.send(html);
+        return;
+      }
+
+      res.status(page.statusCode >= 400 ? page.statusCode : 200);
+      res.setHeader('Content-Type', page.contentType);
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.send(page.body);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unable to reach proxied target.';
+      res.status(502).setHeader('Content-Type', 'text/html; charset=utf-8').send(
+        `<!DOCTYPE html><html><body style="background:#1c1b22;color:#e4e4e7;font-family:sans-serif;padding:40px 28px;max-width:560px;margin:0 auto">` +
+          `<h2 style="margin:0 0 8px;font-size:18px;font-weight:600">Unable to connect</h2>` +
+          `<p style="color:#a1a1aa;font-size:13px;line-height:1.5">${escHtmlAttr(msg)}</p>` +
+          `</body></html>`
+      );
+    }
   });
 
   if (!isProd) {

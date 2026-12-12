@@ -46,7 +46,7 @@
     inset: 0;
     z-index: 9999;
     background-color: #0b0b0c;
-    background-image: linear-gradient(rgba(8, 8, 10, 0.34), rgba(8, 8, 10, 0.56)), url('/assets/aistudio/Screenshot_2026-12-08_at_11.01.41_PM_8746bbe1.png');
+    background-image: linear-gradient(rgba(8, 8, 10, 0.34), rgba(8, 8, 10, 0.56)), url('/assets/aistudio/iceberg-sailboat-5120x2880-28685__1__846ec33a.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -297,9 +297,13 @@
     height: 16px;
     min-width: 16px;
     min-height: 16px;
+    max-width: 16px;
+    max-height: 16px;
     display: block;
     object-fit: contain;
     flex-shrink: 0;
+    opacity: 1;
+    visibility: visible;
   }
   #menu .mi img.roblox-mini-ic {
     background: transparent;
@@ -1062,7 +1066,7 @@
   }
   body.transparent-apps .pipes-wrap { background: transparent; }
 
-  /* FLARE SPOTLIGHT HUD & FULLSCREEN CHAT */
+  /* FLARE SPOTLIGHT HUD */
   #flare-pop {
     position: absolute;
     top: 40px;
@@ -1096,210 +1100,6 @@
     pointer-events: auto;
     transform: translateX(-50%) translateY(0);
   }
-  #flare-pop.fullscreen {
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    max-width: none;
-    border-radius: 0;
-    border: none;
-    transform: none;
-    background: #070709;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: none;
-  }
-  .fl-fs-shell {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
-    width: 100%;
-  }
-  #flare-pop.fullscreen .fl-fs-shell {
-    flex-direction: row;
-  }
-  .fl-hist {
-    display: none;
-    width: 215px;
-    flex-shrink: 0;
-    background: #070709;
-    border-right: 1px solid rgba(255, 255, 255, 0.14);
-    flex-direction: column;
-    min-height: 0;
-  }
-  #flare-pop.fullscreen .fl-hist {
-    display: flex;
-  }
-  #flare-pop.fullscreen.side-collapsed .fl-hist {
-    display: none;
-  }
-  .fl-hist-top {
-    padding: 14px 12px 10px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-shrink: 0;
-  }
-  .fl-hist-title {
-    font-size: 18px;
-    font-weight: 400;
-    letter-spacing: -0.2px;
-    color: #f4f4f6;
-  }
-  .fl-side-btn {
-    width: 28px;
-    height: 28px;
-    border: none;
-    border-radius: 7px;
-    background: transparent;
-    color: #d4d4d8;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.12s ease, color 0.12s ease;
-  }
-  .fl-side-btn:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
-  .fl-side-btn svg { width: 15px; height: 15px; display: block; pointer-events: none; }
-  .fl-hist-new-wrap {
-    padding: 2px 10px 10px;
-    flex-shrink: 0;
-  }
-  .fl-hist-new {
-    width: 100%;
-    height: 36px;
-    padding: 0 11px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    background: #1b1b1e;
-    color: #c8c9ce;
-    font-size: 12.5px;
-    font-weight: 400;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-align: left;
-    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-  }
-  .fl-hist-new:hover {
-    background: #232327;
-    border-color: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-  }
-  .fl-hist-new svg { width: 14px; height: 14px; display: block; flex-shrink: 0; opacity: 0.85; }
-  .fl-hist-list {
-    flex: 1;
-    overflow-y: auto;
-    padding: 2px 8px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .fl-hist-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 10px;
-    border-radius: 9px;
-    cursor: pointer;
-    color: #9ca0ab;
-    transition: background 0.12s ease, color 0.12s ease;
-  }
-  .fl-hist-item:hover { background: rgba(255, 255, 255, 0.06); color: #f4f4f5; }
-  .fl-hist-item.active {
-    background: rgba(255, 255, 255, 0.09);
-    color: #ffffff;
-  }
-  .fl-hist-meta {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-  }
-  .fl-hist-name {
-    font-size: 12px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .fl-hist-sub {
-    font-size: 10.5px;
-    color: #6d717d;
-    flex-shrink: 0;
-  }
-  .fl-hist-del {
-    width: 18px;
-    height: 18px;
-    border: none;
-    background: transparent;
-    color: #717580;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 12px;
-    line-height: 1;
-    opacity: 0;
-    flex-shrink: 0;
-  }
-  .fl-hist-item:hover .fl-hist-del { opacity: 1; }
-  .fl-hist-del:hover { color: #fca5a5; background: rgba(255, 255, 255, 0.08); }
-
-  .fl-main {
-    flex: 1;
-    min-width: 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-  }
-  #flare-pop.fullscreen .fl-main {
-    background: #070709;
-    align-items: center;
-  }
-  #flare-pop.fullscreen.is-empty .fl-main {
-    justify-content: center;
-    padding: 0 28px 34px;
-  }
-  .fl-fs-winbtns {
-    display: none;
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    align-items: center;
-    gap: 4px;
-    z-index: 5;
-  }
-  #flare-pop.fullscreen .fl-fs-winbtns {
-    display: flex;
-  }
-  .fl-fs-side-open {
-    display: none;
-    position: absolute;
-    top: 12px;
-    left: 14px;
-    z-index: 5;
-  }
-  #flare-pop.fullscreen.side-collapsed .fl-fs-side-open {
-    display: inline-flex;
-  }
-  .fl-fs-hero {
-    display: none;
-    font-size: 22px;
-    font-weight: 400;
-    color: #f8f8fa;
-    letter-spacing: -0.25px;
-    margin-bottom: 22px;
-    text-align: center;
-    user-select: none;
-  }
-  #flare-pop.fullscreen.is-empty .fl-fs-hero {
-    display: block;
-  }
   .fl-form {
     display: flex;
     align-items: center;
@@ -1309,138 +1109,6 @@
     flex-shrink: 0;
     position: relative;
   }
-  #flare-pop.fullscreen .fl-form {
-    width: 100%;
-    max-width: 620px;
-    height: 48px;
-    padding: 0 7px 0 14px;
-    gap: 8px;
-    border-radius: 999px;
-    background: #1d1d20;
-    border: 1px solid rgba(255, 255, 255, 0.085);
-    box-shadow: 0 0 38px rgba(255, 255, 255, 0.075), 0 8px 24px rgba(0, 0, 0, 0.45);
-    order: 3;
-  }
-  #flare-pop.fullscreen:not(.is-empty) .fl-form {
-    width: calc(100% - 48px);
-    max-width: 680px;
-    margin: 6px auto 22px;
-  }
-  .fl-fs-plus,
-  .fl-fs-model,
-  .fl-fs-send {
-    display: none;
-  }
-  #flare-pop.fullscreen .fl-fs-plus {
-    display: inline-flex;
-    width: 26px;
-    height: 26px;
-    border: none;
-    border-radius: 999px;
-    background: transparent;
-    color: #b4b6be;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background 0.12s ease, color 0.12s ease;
-  }
-  #flare-pop.fullscreen .fl-fs-plus:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-  }
-  #flare-pop.fullscreen .fl-fs-plus svg { width: 14px; height: 14px; display: block; }
-  #flare-pop.fullscreen .fl-fs-model {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 30px;
-    padding: 0 8px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: #c8cad0;
-    font-size: 12px;
-    font-weight: 400;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: background 0.12s ease, color 0.12s ease;
-  }
-  #flare-pop.fullscreen .fl-fs-model:hover {
-    background: rgba(255, 255, 255, 0.07);
-    color: #ffffff;
-  }
-  #flare-pop.fullscreen .fl-fs-model svg {
-    width: 11px;
-    height: 11px;
-    display: block;
-    opacity: 0.8;
-  }
-  #flare-pop.fullscreen .fl-fs-send {
-    display: inline-flex;
-    width: 34px;
-    height: 34px;
-    border: none;
-    border-radius: 999px;
-    background: #484e5b;
-    color: #16181e;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background 0.12s ease, color 0.12s ease;
-  }
-  #flare-pop.fullscreen .fl-fs-send.ready {
-    background: #e4e4e7;
-    color: #0e0f13;
-  }
-  #flare-pop.fullscreen .fl-fs-send:hover {
-    background: #687082;
-    color: #0b0c10;
-  }
-  #flare-pop.fullscreen .fl-fs-send.ready:hover {
-    background: #ffffff;
-  }
-  #flare-pop.fullscreen .fl-fs-send svg { width: 14px; height: 14px; display: block; }
-  .fl-model-pop {
-    display: none;
-    position: absolute;
-    right: 84px;
-    bottom: 54px;
-    width: 196px;
-    background: #161619;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 10px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-    padding: 5px;
-    z-index: 20;
-  }
-  #flare-pop.fullscreen .fl-model-pop.open { display: block; }
-  .fl-model-opt {
-    width: 100%;
-    padding: 7px 9px;
-    border: none;
-    border-radius: 7px;
-    background: transparent;
-    color: #d4d4d8;
-    font-size: 12px;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .fl-model-opt:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
-  .fl-model-opt span { font-size: 11px; color: #8c909c; }
-
-  #flare-pop.fullscreen .fl-glyph,
-  #flare-pop.fullscreen #fl-tts-btn,
-  #flare-pop.fullscreen #fl-fs,
-  #flare-pop.fullscreen #fl-close {
-    display: none;
-  }
-
   .fl-glyph {
     width: 14px;
     height: 14px;
@@ -1463,12 +1131,7 @@
     font-size: 12.5px;
     padding: 4px 2px;
   }
-  #flare-pop.fullscreen #fl-input {
-    font-size: 13.5px;
-    color: #f4f4f6;
-  }
   #fl-input::placeholder { color: #747985; }
-  #flare-pop.fullscreen #fl-input::placeholder { color: #8d9099; }
   .fl-mic, .fl-ib {
     width: 26px;
     height: 26px;
@@ -1484,29 +1147,15 @@
     font-size: 14px;
     transition: background 0.12s ease, color 0.12s ease;
   }
-  #flare-pop.fullscreen .fl-mic,
-  #flare-pop.fullscreen .fl-ib {
-    width: 28px;
-    height: 28px;
-    border-radius: 999px;
-    color: #b4b6be;
-  }
   .fl-mic:hover, .fl-ib:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
   .fl-mic.live { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
   .fl-mic svg, .fl-ib svg { width: 13px; height: 13px; display: block; pointer-events: none; }
-  #flare-pop.fullscreen .fl-mic svg { width: 14px; height: 14px; }
   .fl-status-bar {
     display: none;
     padding: 0 12px 6px;
     font-size: 11px;
     color: #8b8f99;
     flex-shrink: 0;
-  }
-  #flare-pop.fullscreen .fl-status-bar {
-    order: 2;
-    padding: 2px 16px 4px;
-    font-size: 11.5px;
-    color: #9397a3;
   }
   .fl-status-bar.on { display: block; }
   .fl-body {
@@ -1521,55 +1170,17 @@
     line-height: 1.48;
     user-select: text;
   }
-  #flare-pop.fullscreen .fl-body {
-    order: 1;
-    flex: 1;
-    width: 100%;
-    max-width: 720px;
-    max-height: none;
-    border-top: none;
-    padding: 48px 24px 16px;
-    gap: 12px;
-    font-size: 13.5px;
-    line-height: 1.58;
-  }
-  #flare-pop.fullscreen.is-empty .fl-body {
-    display: none;
-  }
-  #flare-pop:not(.fullscreen) .fl-body:empty { display: none; }
+  .fl-body:empty { display: none; }
   .fl-q {
     font-size: 11px;
     color: #8c909c;
     word-break: break-word;
     margin-top: 2px;
   }
-  #flare-pop.fullscreen .fl-q {
-    align-self: flex-end;
-    font-size: 13px;
-    font-weight: 400;
-    color: #f4f4f6;
-    background: #1b1b1f;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 9px 14px;
-    max-width: min(560px, 82%);
-    margin-top: 4px;
-  }
-  #flare-pop.fullscreen .fl-q:first-child {
-    margin-top: 0;
-  }
   .fl-a {
     color: #eceef2;
     white-space: pre-wrap;
     word-break: break-word;
-  }
-  #flare-pop.fullscreen .fl-a {
-    max-width: 680px;
-    color: #e4e4e7;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 2px 2px;
   }
   .fl-a.err { color: #fca5a5; }
   .fl-srcs {
@@ -1577,13 +1188,6 @@
     flex-direction: column;
     gap: 2px;
     padding-top: 3px;
-  }
-  #flare-pop.fullscreen .fl-srcs {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding-top: 0;
-    margin-top: -4px;
   }
   .fl-src {
     color: #9ca3af;
@@ -1594,20 +1198,7 @@
     white-space: nowrap;
     cursor: pointer;
   }
-  #flare-pop.fullscreen .fl-src {
-    background: #17171a;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 8px;
-    padding: 4px 10px;
-    max-width: 240px;
-    color: #c4c8d4;
-  }
   .fl-src:hover { text-decoration: underline; color: #ffffff; }
-  #flare-pop.fullscreen .fl-src:hover {
-    text-decoration: none;
-    background: #222227;
-    color: #ffffff;
-  }
 
   /* UXIC-1.0 SECURITY SUITE */
   .uxic-shell {
@@ -1958,7 +1549,7 @@
   body.theme-dark .tb2.on { color: #fff; }
   body.theme-dark #lock {
     background-color: #0b0b0c;
-    background-image: linear-gradient(rgba(8, 8, 10, 0.34), rgba(8, 8, 10, 0.56)), url('/assets/aistudio/Screenshot_2026-12-08_at_11.01.41_PM_8746bbe1.png');
+    background-image: linear-gradient(rgba(8, 8, 10, 0.34), rgba(8, 8, 10, 0.56)), url('/assets/aistudio/iceberg-sailboat-5120x2880-28685__1__846ec33a.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -1969,7 +1560,7 @@
   #desk.wp-aqua,
   #desk.wp-default {
     background-color: #0d0d0d;
-    background-image: url('/assets/aistudio/Screenshot_2026-12-08_at_11.01.41_PM_8746bbe1.png');
+    background-image: url('/assets/aistudio/iceberg-sailboat-5120x2880-28685__1__846ec33a.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -2063,66 +1654,20 @@
     </div>
   </div>
 
-  <div id="flare-pop" class="is-empty" aria-hidden="true">
-    <div class="fl-fs-shell">
-      <aside class="fl-hist" id="fl-hist" aria-label="Flare AI sidebar">
-        <div class="fl-hist-top">
-          <span class="fl-hist-title">Flare AI</span>
-          <button type="button" class="fl-side-btn" id="fl-side-toggle" title="Toggle sidebar" aria-label="Toggle sidebar">
-            <svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M6.2 2.5v11" fill="none" stroke="currentColor" stroke-width="1.35"/></svg>
-          </button>
-        </div>
-        <div class="fl-hist-new-wrap">
-          <button type="button" class="fl-hist-new" id="fl-new-chat">
-            <svg viewBox="0 0 16 16"><path d="M9.5 3H4a1.5 1.5 0 0 0-1.5 1.5v7.5A1.5 1.5 0 0 0 4 13.5h7.5A1.5 1.5 0 0 0 13 12V6.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M12.7 2.3a1.2 1.2 0 0 1 1.7 1.7L8.2 10.2l-2.3.5.5-2.3 6.3-6.1z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-            <span>Start new</span>
-          </button>
-        </div>
-        <div class="fl-hist-list" id="fl-hist-list"></div>
-      </aside>
-      <div class="fl-main">
-        <button type="button" class="fl-side-btn fl-fs-side-open" id="fl-side-open" title="Show sidebar" aria-label="Show sidebar">
-          <svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M6.2 2.5v11" fill="none" stroke="currentColor" stroke-width="1.35"/></svg>
-        </button>
-        <div class="fl-fs-winbtns">
-          <button type="button" class="fl-side-btn" id="fl-fs-exit" title="Compact view" aria-label="Exit fullscreen">
-            <svg viewBox="0 0 16 16"><path d="M6 2.5v3.5H2.5M10 2.5v3.5h3.5M6 13.5V10H2.5M10 13.5V10h3.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <button type="button" class="fl-side-btn" id="fl-fs-close" title="Close" aria-label="Close">×</button>
-        </div>
-        <div class="fl-fs-hero">Ask Flare Anything...</div>
-        <div class="fl-status-bar" id="fl-state"></div>
-        <div class="fl-body" id="fl-body"></div>
-        <form class="fl-form" id="fl-form">
-          <span class="fl-glyph" id="fl-orb">
-            <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 10.5L13.5 13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </span>
-          <button type="button" class="fl-fs-plus" id="fl-fs-plus" title="Start new chat" aria-label="Start new chat">
-            <svg viewBox="0 0 16 16"><path d="M8 3.2v9.6M3.2 8h9.6" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg>
-          </button>
-          <input id="fl-input" type="text" placeholder="Ask anything or open an app..." autocomplete="off" spellcheck="true">
-          <button type="button" class="fl-fs-model" id="fl-model-btn" aria-haspopup="true" aria-expanded="false">
-            <span>Gemini 4 Hyderon</span>
-            <svg viewBox="0 0 12 12"><path d="M2.8 4.4L6 7.6l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="fl-model-pop" id="fl-model-pop">
-            <button type="button" class="fl-model-opt" id="fl-opt-tts">Voice readout <span id="fl-opt-tts-st">On</span></button>
-            <button type="button" class="fl-model-opt" id="fl-opt-new">Start new chat <span>⌘N</span></button>
-          </div>
-          <button type="button" class="fl-mic" id="fl-mic" title="Voice input" aria-label="Voice input">
-            <svg viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5M6 14.5h4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
-          </button>
-          <button type="button" class="fl-ib" id="fl-tts-btn" title="Voice output" aria-label="Toggle voice output"></button>
-          <button type="button" class="fl-ib" id="fl-fs" title="Fullscreen" aria-label="Toggle fullscreen">
-            <svg viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M2.5 10v3.5H6M10 13.5h3.5V10" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <button type="button" class="fl-ib" id="fl-close" title="Close" aria-label="Close">×</button>
-          <button type="submit" class="fl-fs-send" id="fl-fs-send" title="Send" aria-label="Send">
-            <svg viewBox="0 0 16 16"><path d="M8 12.2V3.8M4.3 7.3L8 3.6l3.7 3.7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </form>
-      </div>
-    </div>
+  <div id="flare-pop" aria-hidden="true">
+    <form class="fl-form" id="fl-form">
+      <span class="fl-glyph" id="fl-orb">
+        <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 10.5L13.5 13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <input id="fl-input" type="text" placeholder="Ask anything or open an app..." autocomplete="off" spellcheck="true">
+      <button type="button" class="fl-mic" id="fl-mic" title="Voice input" aria-label="Voice input">
+        <svg viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5M6 14.5h4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="fl-ib" id="fl-tts-btn" title="Voice output" aria-label="Toggle voice output"></button>
+      <button type="button" class="fl-ib" id="fl-close" title="Close" aria-label="Close">×</button>
+    </form>
+    <div class="fl-status-bar" id="fl-state"></div>
+    <div class="fl-body" id="fl-body"></div>
   </div>
 
   <div id="menu"></div>
@@ -2228,6 +1773,21 @@ var APP_ICONS = {
 var SW0RD_WISP_URL = 'wss://yenubg.onrender.com/wisp/';
 var SW0RD_PROXY_ENGINE = 'scramjet';
 var scramjet = null;
+
+function deleteScramjetIdb() {
+  return new Promise(function(resolve) {
+    try {
+      var req = indexedDB.deleteDatabase('$scramjet');
+      req.onsuccess = function() { resolve(); };
+      req.onerror = function() { resolve(); };
+      req.onblocked = function() { resolve(); };
+      setTimeout(resolve, 600);
+    } catch (e) {
+      resolve();
+    }
+  });
+}
+
 var scramjetReady = (async function initScramjetProxy() {
   try {
     var ctrlMod = (typeof $scramjetLoadController === 'function') ? $scramjetLoadController() : null;
@@ -2242,13 +1802,22 @@ var scramjetReady = (async function initScramjetProxy() {
       });
       window.scramjet = scramjet;
     }
+    if (scramjet && typeof scramjet.openIDB === 'function') {
+      try {
+        await scramjet.openIDB();
+      } catch (idbErr) {
+        await deleteScramjetIdb();
+        await scramjet.openIDB();
+      }
+    }
     if ('serviceWorker' in navigator) {
-      await navigator.serviceWorker.register('/sw.js');
+      var reg = await navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' });
+      try { await reg.update(); } catch (e) {}
       await navigator.serviceWorker.ready;
       if (!navigator.serviceWorker.controller) {
         await new Promise(function(resolve) {
           var done = false;
-          var timer = setTimeout(function() { if (!done) { done = true; resolve(); } }, 1500);
+          var timer = setTimeout(function() { if (!done) { done = true; resolve(); } }, 1200);
           navigator.serviceWorker.addEventListener('controllerchange', function() {
             if (!done) { done = true; clearTimeout(timer); resolve(); }
           }, { once: true });
@@ -2305,6 +1874,16 @@ var MENUS = {
     { label: 'Reload', svg: '<svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.3-3.4M13 2.8v2.7h-2.7" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>', act: function(){ location.reload(); } }
   ]
 };
+
+(function preloadLauncherIcons() {
+  var seen = {};
+  (MENUS.sw0rd || []).forEach(function(it) {
+    if (!it.icon || seen[it.icon]) return;
+    seen[it.icon] = true;
+    var pre = new Image();
+    pre.src = it.icon;
+  });
+})();
 
 function selectIcon(el) {
   document.querySelectorAll('#icons .di').forEach(function(d){ d.classList.remove('sel'); });
@@ -2402,10 +1981,19 @@ function openMenu(name, btn) {
       d.className = 'mi';
       if (it.icon) {
         var ic = document.createElement('img');
+        ic.width = 16;
+        ic.height = 16;
+        ic.loading = 'eager';
+        ic.decoding = 'async';
         ic.src = it.icon;
         if (it.iconCls) ic.className = it.iconCls;
         ic.alt = '';
         ic.draggable = false;
+        ic.onerror = function() {
+          if (ic.dataset.fallbackDone) return;
+          ic.dataset.fallbackDone = '1';
+          ic.src = '/icons/system.svg';
+        };
         d.appendChild(ic);
       } else {
         var sp = document.createElement('span');
@@ -5620,7 +5208,7 @@ function settingsWin() {
   var curTab = 'appearance';
 
   var WALLPAPERS = [
-    { id: 'default', label: 'Horizon', bg: 'url("/assets/aistudio/Screenshot_2026-12-08_at_11.01.41_PM_8746bbe1.png") center/cover' },
+    { id: 'default', label: 'Iceberg', bg: 'url("/assets/aistudio/iceberg-sailboat-5120x2880-28685__1__846ec33a.jpg") center/cover' },
     { id: 'waves', label: 'Waves', bg: 'url("/assets/aistudio/image_6333c902.png") center/cover' },
     { id: 'black', label: 'Black', bg: '#0a0a0a' },
     { id: 'graphite', label: 'Graphite', bg: 'linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 100%)' },
@@ -6023,7 +5611,7 @@ function applySettings() {
   clocks();
 }
 
-/* FLARE SPOTLIGHT & FULLSCREEN CHAT ASSISTANT */
+/* FLARE SPOTLIGHT ASSISTANT */
 (function initFlare() {
   var FLARE_CHATS_KEY = 'sw0rdOS_flare_chats_v1';
   var pop = document.getElementById('flare-pop');
@@ -6034,20 +5622,6 @@ function applySettings() {
   var inputEl = document.getElementById('fl-input');
   var micBtn = document.getElementById('fl-mic');
   var ttsBtn = document.getElementById('fl-tts-btn');
-  var fsBtn = document.getElementById('fl-fs');
-  var fsExitBtn = document.getElementById('fl-fs-exit');
-  var fsCloseBtn = document.getElementById('fl-fs-close');
-  var sideToggleBtn = document.getElementById('fl-side-toggle');
-  var sideOpenBtn = document.getElementById('fl-side-open');
-  var fsPlusBtn = document.getElementById('fl-fs-plus');
-  var modelBtn = document.getElementById('fl-model-btn');
-  var modelPop = document.getElementById('fl-model-pop');
-  var optTtsBtn = document.getElementById('fl-opt-tts');
-  var optTtsState = document.getElementById('fl-opt-tts-st');
-  var optNewBtn = document.getElementById('fl-opt-new');
-  var fsSendBtn = document.getElementById('fl-fs-send');
-  var histListEl = document.getElementById('fl-hist-list');
-  var newChatBtn = document.getElementById('fl-new-chat');
   var closeBtn = document.getElementById('fl-close');
   var trigBtn = document.getElementById('flare-trigger');
 
@@ -6071,20 +5645,19 @@ function applySettings() {
       }
     } catch (e) {}
     if (!chats.length) {
-      var first = { id: 'chat-' + Date.now(), title: 'New query', updatedAt: Date.now(), messages: [] };
-      chats.push(first);
+      chats.push({ id: 'chat-' + Date.now(), title: 'New query', updatedAt: Date.now(), messages: [] });
     }
     activeChatId = chats[0].id;
   }
 
   function saveChats() {
     try {
-      var clean = chats.slice(0, 30).map(function(c) {
+      var clean = chats.slice(0, 12).map(function(c) {
         return {
           id: c.id,
           title: c.title || 'New query',
           updatedAt: c.updatedAt || Date.now(),
-          messages: (c.messages || []).slice(-40)
+          messages: (c.messages || []).slice(-30)
         };
       });
       localStorage.setItem(FLARE_CHATS_KEY, JSON.stringify(clean));
@@ -6099,57 +5672,6 @@ function applySettings() {
       activeChatId = c.id;
     }
     return c;
-  }
-
-  function formatAgo(ts) {
-    var diff = Math.max(0, Math.floor((Date.now() - (ts || Date.now())) / 1000));
-    if (diff < 60) return 'now';
-    if (diff < 3600) return Math.floor(diff / 60) + 'm';
-    if (diff < 86400) return Math.floor(diff / 3600) + 'h';
-    return Math.floor(diff / 86400) + 'd';
-  }
-
-  function renderHistoryList() {
-    histListEl.innerHTML = '';
-    var nonEmpty = chats.filter(function(c){ return c.messages && c.messages.length > 0; });
-    nonEmpty.forEach(function(c) {
-      var row = document.createElement('div');
-      row.className = 'fl-hist-item' + (c.id === activeChatId ? ' active' : '');
-      var meta = document.createElement('div');
-      meta.className = 'fl-hist-meta';
-      var nm = document.createElement('div');
-      nm.className = 'fl-hist-name';
-      nm.textContent = c.title || 'Query';
-      var sub = document.createElement('div');
-      sub.className = 'fl-hist-sub';
-      sub.textContent = formatAgo(c.updatedAt);
-      meta.appendChild(nm);
-      meta.appendChild(sub);
-
-      var del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'fl-hist-del';
-      del.textContent = '×';
-      del.title = 'Remove';
-      del.onclick = function(e) {
-        e.stopPropagation();
-        chats = chats.filter(function(item){ return item.id !== c.id; });
-        if (!chats.length) {
-          chats.push({ id: 'chat-' + Date.now(), title: 'New query', updatedAt: Date.now(), messages: [] });
-        }
-        if (activeChatId === c.id) activeChatId = chats[0].id;
-        saveChats();
-        renderChatView();
-      };
-
-      row.onclick = function() {
-        activeChatId = c.id;
-        renderChatView();
-      };
-      row.appendChild(meta);
-      row.appendChild(del);
-      histListEl.appendChild(row);
-    });
   }
 
   function renderMessageEl(msg) {
@@ -6178,43 +5700,11 @@ function applySettings() {
     }
   }
 
-  function syncInputState() {
-    var hasText = !!String(inputEl.value || '').trim();
-    if (fsSendBtn) fsSendBtn.classList.toggle('ready', hasText);
-  }
-
-  function updateFsState() {
-    var isFs = pop.classList.contains('fullscreen');
-    var c = getActiveChat();
-    var isEmpty = !(c.messages && c.messages.length > 0);
-    pop.classList.toggle('is-empty', isEmpty);
-    inputEl.placeholder = isFs ? 'Ask Anything...' : 'Ask anything or open an app...';
-    fsBtn.title = isFs ? 'Compact view' : 'Fullscreen';
-    syncInputState();
-  }
-
   function renderChatView() {
     var c = getActiveChat();
     bodyEl.innerHTML = '';
     c.messages.forEach(renderMessageEl);
-    renderHistoryList();
-    updateFsState();
     bodyEl.scrollTop = bodyEl.scrollHeight;
-  }
-
-  function startNewChat() {
-    var existingEmpty = chats.find(function(c){ return !c.messages.length; });
-    if (existingEmpty) {
-      activeChatId = existingEmpty.id;
-    } else {
-      var nc = { id: 'chat-' + Date.now(), title: 'New query', updatedAt: Date.now(), messages: [] };
-      chats.unshift(nc);
-      activeChatId = nc.id;
-    }
-    inputEl.value = '';
-    saveChats();
-    renderChatView();
-    inputEl.focus();
   }
 
   function setStatus(label, mode) {
@@ -6240,7 +5730,6 @@ function applySettings() {
       ? '<svg viewBox="0 0 16 16"><path d="M2.5 6.2h2.6l3.4-2.8v9.2L5.1 9.8H2.5z" fill="currentColor"/><path d="M10.8 5.4a3.6 3.6 0 0 1 0 5.2M12.6 3.7a6 6 0 0 1 0 8.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>'
       : '<svg viewBox="0 0 16 16"><path d="M2.5 6.2h2.6l3.4-2.8v9.2L5.1 9.8H2.5z" fill="currentColor"/><path d="M11 6l3 4M14 6l-3 4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>';
     ttsBtn.style.color = ttsEnabled ? '#d4d4d8' : '#6c727f';
-    if (optTtsState) optTtsState.textContent = ttsEnabled ? 'On' : 'Off';
   }
   loadChats();
   updateTtsIcon();
@@ -6261,7 +5750,6 @@ function applySettings() {
     var chat = getActiveChat();
     if (kind === 'user' && !chat.messages.length) {
       chat.title = text.length > 42 ? (text.slice(0, 42) + '...') : text;
-      chats = [chat].concat(chats.filter(function(item){ return item.id !== chat.id; }));
     }
     chat.updatedAt = Date.now();
     chat.messages.push({
@@ -6270,25 +5758,15 @@ function applySettings() {
       err: kind === 'err',
       sources: sources || []
     });
-    if (chat.messages.length > 40) chat.messages = chat.messages.slice(-40);
+    if (chat.messages.length > 30) chat.messages = chat.messages.slice(-30);
     saveChats();
     renderChatView();
-  }
-
-  function setFullscreen(on) {
-    pop.classList.toggle('fullscreen', !!on);
-    if (!on && modelPop) modelPop.classList.remove('open');
-    renderChatView();
-    setTimeout(function() { inputEl.focus(); }, 35);
   }
 
   function executeFlareCmd(cmd) {
     if (!cmd) return;
     if (cmd === 'open:uxic') {
       app('uxic');
-    } else if (cmd === 'flare:fullscreen') {
-      pop.classList.add('open');
-      setFullscreen(true);
     } else if (cmd.indexOf('open:') === 0) {
       var target = cmd.slice(5);
       app(target);
@@ -6331,7 +5809,6 @@ function applySettings() {
     if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; }
     thinking = true;
     inputEl.value = '';
-    syncInputState();
     openFlare(false);
 
     var chat = getActiveChat();
@@ -6401,8 +5878,6 @@ function applySettings() {
     capturingQuery = false;
     if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; }
     pop.classList.remove('open');
-    pop.classList.remove('fullscreen');
-    if (modelPop) modelPop.classList.remove('open');
     pop.setAttribute('aria-hidden', 'true');
     trigBtn.classList.remove('active');
     if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
@@ -6448,7 +5923,6 @@ function applySettings() {
               openFlare(true);
               if (wake.query) {
                 inputEl.value = wake.query;
-                syncInputState();
                 if (res.isFinal) {
                   if (wake.query !== lastSubmittedWake) {
                     lastSubmittedWake = wake.query;
@@ -6464,7 +5938,6 @@ function applySettings() {
             var spoken = wakeAgain.matched ? wakeAgain.query : txt;
             if (!spoken) continue;
             inputEl.value = spoken;
-            syncInputState();
             if (res.isFinal) {
               if (spoken !== lastSubmittedWake) {
                 lastSubmittedWake = spoken;
@@ -6537,26 +6010,7 @@ function applySettings() {
   }
 
   ttsBtn.addEventListener('click', toggleTts);
-  fsBtn.addEventListener('click', function() { setFullscreen(!pop.classList.contains('fullscreen')); });
-  if (fsExitBtn) fsExitBtn.addEventListener('click', function() { setFullscreen(false); });
-  if (fsCloseBtn) fsCloseBtn.addEventListener('click', function() { closeFlare(); });
-  if (sideToggleBtn) sideToggleBtn.addEventListener('click', function() { pop.classList.toggle('side-collapsed'); });
-  if (sideOpenBtn) sideOpenBtn.addEventListener('click', function() { pop.classList.remove('side-collapsed'); });
-  if (fsPlusBtn) fsPlusBtn.addEventListener('click', startNewChat);
-  if (newChatBtn) newChatBtn.addEventListener('click', startNewChat);
   closeBtn.addEventListener('click', function() { closeFlare(); });
-
-  if (modelBtn && modelPop) {
-    modelBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      var open = modelPop.classList.toggle('open');
-      modelBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    if (optTtsBtn) optTtsBtn.addEventListener('click', function(e) { e.stopPropagation(); toggleTts(); });
-    if (optNewBtn) optNewBtn.addEventListener('click', function(e) { e.stopPropagation(); modelPop.classList.remove('open'); startNewChat(); });
-  }
-
-  inputEl.addEventListener('input', syncInputState);
 
   formEl.addEventListener('submit', function(e) {
     e.preventDefault();
@@ -6569,17 +6023,12 @@ function applySettings() {
       if (pop.classList.contains('open')) closeFlare();
       else openFlare(false);
     } else if (e.key === 'Escape' && pop.classList.contains('open')) {
-      if (modelPop && modelPop.classList.contains('open')) modelPop.classList.remove('open');
-      else if (pop.classList.contains('fullscreen')) setFullscreen(false);
-      else closeFlare();
+      closeFlare();
     }
   });
 
   document.addEventListener('mousedown', function(e) {
-    if (modelPop && modelPop.classList.contains('open') && !modelPop.contains(e.target) && !modelBtn.contains(e.target)) {
-      modelPop.classList.remove('open');
-    }
-    if (!pop.classList.contains('open') || pop.classList.contains('fullscreen')) return;
+    if (!pop.classList.contains('open')) return;
     if (!pop.contains(e.target) && !trigBtn.contains(e.target)) {
       closeFlare();
     }
